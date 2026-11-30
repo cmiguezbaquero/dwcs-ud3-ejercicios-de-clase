@@ -36,10 +36,20 @@ if ($usuario !== null && password_verify($password, $usuario['password'])) {
     // Guardar la identidad del usuario
     $_SESSION['id_usuario'] = $usuario['id'];
     $_SESSION['usuario'] = $usuario['usuario'];
+    $_SESSION['rol'] = $usuario['rol'];
 
-    // Acceder a la página privada
-    header("Location: privada.php");
-    exit;
+    if($_SESSION['rol'] === 'admin') {
+        // Redirigir a la página de administración
+        header("Location: admin.php");
+        exit;
+    } 
+    if($_SESSION['rol'] === 'user') {
+        // Redirigir a la página privada
+        header("Location: privada.php");
+        exit;
+    }
+
+    
 
 } else {
 

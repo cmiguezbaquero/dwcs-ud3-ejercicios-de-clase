@@ -3,7 +3,7 @@
 session_start();
 
 // Comprobar si el usuario ha iniciado sesión
-if (!isset($_SESSION['id_usuario'])) {
+if (!isset($_SESSION['rol'])) {
     header("Location: login.php");
     exit;
 }
@@ -23,7 +23,7 @@ if (!isset($_SESSION['id_usuario'])) {
         <div class="row justify-content-center">
             <div class="col-md-6">
                 <div class="alert alert-success">
-                    <h1 class="h4">Bienvenido/a, <?= htmlspecialchars($_SESSION['usuario']) ?></h1>
+                    <h1 class="h4">Bienvenido/a, <?= htmlspecialchars($_SESSION['usuario']) ?> Rol: <?= htmlspecialchars($_SESSION['rol']) ?></h1>
                     <p class="mb-0">Se ha iniciado sesión correctamente.</p>
                 </div>
 
